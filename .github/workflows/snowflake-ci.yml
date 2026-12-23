@@ -19,12 +19,12 @@ jobs:
 
       - name: Check script and simulate deployment
         env:
-          SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
-          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
-          SNOWFLAKE_PASSWORD: ${{ secrets.SNOWFLAKE_PASSWORD }}
+          snowflake_account: ${{ secrets.snowflake_account }}
+          snowflake_user: ${{ secrets.snowflake_user }}
+          snowflake_password: ${{ secrets.snowflake_password }}
         run: |
-          test -f deploy_pipeline.sql
-          test -n "$SNOWFLAKE_ACCOUNT"
-          test -n "$SNOWFLAKE_USER"
-          test -n "$SNOWFLAKE_PASSWORD"
+          test -f deploy_pipeline.sql || { echo "SQL file not found"; exit 1; }
+          test -n "$snowflake_account" || { echo "Account secret missing"; exit 1; }
+          test -n "$snowflake_user" || { echo "User secret missing"; exit 1; }
+          test -n "$snowflake_password" || { echo "Password secret missing"; exit 1; }
           echo "Simulation: would execute deploy_pipeline.sql in Snowflake."
